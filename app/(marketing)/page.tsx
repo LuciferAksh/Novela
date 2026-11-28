@@ -13,6 +13,8 @@ import {
   UsersThreeIcon,
 } from "@phosphor-icons/react/dist/ssr"
 import { StoryCheckDemo } from "@/components/marketing/story-check-demo"
+import { PenShowcase } from "@/components/marketing/pen-showcase"
+import { InkUnderline, Reveal, Stagger, StaggerItem, Workflow } from "@/components/marketing/motion"
 import { ComparisonTable, FaqList, JsonLd, Section, StartButton, TemplateShowcase, type Faq } from "@/components/marketing/blocks"
 import { APP_NAME, DESCRIPTION, DONATE_URL, HEADLINE, REPO_URL } from "@/lib/brand"
 
@@ -100,6 +102,21 @@ const FAQ: Faq[] = [
   },
 ]
 
+const UNDERLINED = "plot holes"
+
+/** The headline, with its key words underlined in ink. */
+function Headline() {
+  const at = HEADLINE.indexOf(UNDERLINED)
+  if (at < 0) return <>{HEADLINE}</>
+  return (
+    <>
+      {HEADLINE.slice(0, at)}
+      <InkUnderline>{UNDERLINED}</InkUnderline>
+      {HEADLINE.slice(at + UNDERLINED.length)}
+    </>
+  )
+}
+
 export default function Home() {
   return (
     <>
@@ -117,7 +134,7 @@ export default function Home() {
 
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-16 pb-12 sm:pt-24 lg:grid-cols-[1fr_1.15fr]">
         <div className="flex flex-col items-start gap-6">
-          <h1 className="font-heading text-4xl leading-[1.1] font-semibold tracking-tight text-foreground sm:text-5xl">{HEADLINE}</h1>
+          <h1 className="font-heading text-4xl leading-[1.1] font-semibold tracking-tight text-foreground sm:text-5xl"><Headline /></h1>
           <p className="max-w-xl font-serif text-lg leading-relaxed text-muted-foreground">
             {APP_NAME} is novel writing software with a story bible that checks your continuity for you. It
             runs in your browser, keeps your book on your device, and exports print-ready files for Amazon KDP.
@@ -136,21 +153,34 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="how-it-works" aria-labelledby="how-heading" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-12 sm:py-16">
+        <Reveal className="mb-10 max-w-2xl">
+          <p className="mb-2 text-sm font-medium text-primary">How it works</p>
+          <h2 id="how-heading" className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            From first line to finished paperback
+          </h2>
+        </Reveal>
+        <Workflow />
+      </section>
+
       <Section
         id="features"
         eyebrow="Features"
         title="Everything a novel needs, from first draft to paperback"
         intro="Built for novelists, fantasy and sci-fi writers with a lot of lore to track, and indie authors who publish themselves."
       >
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
-            <div key={f.title} className="rounded-xl border border-border bg-card p-5">
-              <f.icon className="mb-3 size-6 text-primary" weight="duotone" />
+            <StaggerItem
+              key={f.title}
+              className="group rounded-xl border border-border bg-card p-5 transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg hover:shadow-foreground/5"
+            >
+              <f.icon className="mb-3 size-6 text-primary transition-transform duration-300 group-hover:scale-110" weight="duotone" />
               <h3 className="font-heading font-semibold text-foreground">{f.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </Section>
 
       <div className="bg-muted/40">
@@ -160,15 +190,15 @@ export default function Home() {
           title="Your book never leaves your device"
           intro="Unpublished work is valuable. It shouldn't sit on someone else's server, or be used to train an AI."
         >
-          <div className="grid gap-6 sm:grid-cols-3">
+          <Stagger className="grid gap-6 sm:grid-cols-3">
             {PRIVACY.map((p) => (
-              <div key={p.title}>
+              <StaggerItem key={p.title}>
                 <p.icon className="mb-3 size-6 text-primary" weight="duotone" />
                 <h3 className="font-heading font-semibold text-foreground">{p.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{p.text}</p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
           <p className="mt-8 max-w-2xl text-sm text-muted-foreground">
             The one network call: when you paste a link into Research, the link itself is fetched to show a
             title and image. Your writing is never sent. Read the{" "}
@@ -186,18 +216,25 @@ export default function Home() {
         title="Paperbacks that look professionally typeset"
         intro="Three free interior templates, with fonts that are free to use and embedded in the PDF. Pick one and export."
       >
-        <TemplateShowcase />
+        <Reveal>
+          <TemplateShowcase />
+        </Reveal>
       </Section>
 
       <Section id="compare" eyebrow="Compare" title={`How ${APP_NAME} compares`}>
-        <ComparisonTable />
+        <Reveal>
+          <ComparisonTable />
+        </Reveal>
       </Section>
 
       <Section id="faq" eyebrow="Questions" title="Good to know">
-        <FaqList items={FAQ} />
+        <Reveal>
+          <FaqList items={FAQ} />
+        </Reveal>
       </Section>
 
-      <section className="mx-auto max-w-3xl px-6 py-16 text-center">
+      <PenShowcase className="mx-auto mt-8 max-w-3xl" />
+      <Reveal className="mx-auto max-w-3xl px-6 pt-8 pb-16 text-center">
         <h2 className="font-heading text-3xl font-semibold tracking-tight text-foreground">Start your book today</h2>
         <p className="mt-3 text-muted-foreground">Free, private, and ready in a second. No sign-up.</p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -218,7 +255,7 @@ export default function Home() {
             ) : null}
           </p>
         ) : null}
-      </section>
+      </Reveal>
     </>
   )
 }
