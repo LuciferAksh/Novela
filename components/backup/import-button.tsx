@@ -102,7 +102,7 @@ export function ImportButton({
           {result.imported.length === 1 ? (
             <>
               Imported{" "}
-              <Link href={`/projects/${result.imported[0].id}/overview`} className="font-medium underline underline-offset-2">
+              <Link href={`/projects/${result.imported[0].id}`} className="font-medium underline underline-offset-2">
                 {result.imported[0].title}
               </Link>
               .
