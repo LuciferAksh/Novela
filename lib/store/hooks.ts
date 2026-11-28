@@ -16,6 +16,7 @@ import { getNote, getResearchEntry, listNotesForProject, listResearchEntriesForP
 import { listSearchIndexForProject } from "./search"
 import { listChaptersMentioning, listMentionablesForProject, type MentionableType } from "./mentions"
 import { getGoalProgress } from "./goals"
+import { getProjectHome } from "./home"
 
 /**
  * React hooks over the local database. Each re-renders by itself whenever
@@ -58,6 +59,8 @@ export const useResearchEntries = (projectId: string) =>
   useLiveQuery(() => listResearchEntriesForProject(projectId), [projectId])
 export const useResearchEntry = (projectId: string, id: string) =>
   useLiveQuery(() => getResearchEntry(projectId, id), [projectId, id])
+
+export const useProjectHome = (projectId: string) => useLiveQuery(() => getProjectHome(projectId), [projectId])
 
 export const useGoalProgress = (projectId: string) => useLiveQuery(() => getGoalProgress(projectId), [projectId])
 

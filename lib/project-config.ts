@@ -97,6 +97,18 @@ export const SECTION_DEFS = {
 
 export type SectionId = keyof typeof SECTION_DEFS
 
+/** One line on what each section is for, shown on the project home. */
+export const SECTION_HINT: Record<SectionId, string> = {
+  overview: "Title, cover, typography, word target and numbering.",
+  chapters: "Write, reorder and track the status of each part.",
+  characters: "Who's who, with the facts Story Check keeps consistent.",
+  world: "Places, objects, groups and lore.",
+  plot: "Open threads, and where each one gets resolved.",
+  notes: "Loose ideas, pinned where you'll see them.",
+  research: "Links, images and sources, kept with the book.",
+  export: "PDF for print, EPUB and Word, built on this device.",
+}
+
 // How the "chapters" section is labeled per project type.
 export const CHAPTER_LABEL: Record<ProjectType, string> = {
   novel: "Chapters",

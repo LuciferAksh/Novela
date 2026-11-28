@@ -32,7 +32,8 @@ export default function Page() {
         <EmptyState
           icon={SECTION_DEFS.plot.icon}
           title="No plot threads yet"
-          description="Track the throughlines of your story — you can update their status as you write."
+          description="Track the throughlines of your story and update their status as you write."
+          tip="Story Check reminds you about threads that are never resolved."
           action={
             <NewLinkButton href={`/projects/${id}/plot/new`}>New thread</NewLinkButton>
           }

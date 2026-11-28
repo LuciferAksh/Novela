@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react"
 import { FilePdfIcon, FileDocIcon, BookIcon, DownloadSimpleIcon } from "@phosphor-icons/react/dist/ssr"
 import { cn } from "cn"
+import { markOnboarding } from "@/lib/store/home"
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
@@ -70,7 +71,10 @@ export function ExportForm({
           setProgress
         )
         if (!result.ok) setError(result.error)
-        else setPrintResult(result.print ?? null)
+        else {
+          setPrintResult(result.print ?? null)
+          markOnboarding(projectId, { exported: true }).catch(() => {})
+        }
       } catch (err) {
         console.error("export failed", err)
         setError("Couldn't build the file. Please try again.")

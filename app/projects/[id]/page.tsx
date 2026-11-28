@@ -1,10 +1,6 @@
-import { redirect } from "next/navigation"
+import { ProjectHome } from "./home-view"
 
-export default async function ProjectIndexPage({
-  params,
-}: {
-  params: Promise<{ id: string }>
-}) {
-  const { id } = await params
-  redirect(`/projects/${id}/overview`)
+/** The book's home: what to do next, setup steps, and a map of every section. */
+export default function ProjectIndexPage() {
+  return <ProjectHome />
 }

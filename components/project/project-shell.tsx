@@ -1,8 +1,9 @@
 "use client"
 
 import { usePathname } from "next/navigation"
-import { useEffect, useRef, useState } from "react"
-import { ArrowLeftIcon, SidebarSimpleIcon } from "@phosphor-icons/react/dist/ssr"
+import { useEffect, useRef, useState, ViewTransition } from "react"
+import { ArrowLeftIcon, HouseIcon, SidebarSimpleIcon } from "@phosphor-icons/react/dist/ssr"
+import { motion } from "motion/react"
 import { cn } from "cn"
 import { SECTION_DEFS, sectionLabel, projectTypeLabel } from "@/lib/project-config"
 import type { SerializedProject } from "@/lib/store/projects"
@@ -11,6 +12,9 @@ import { CommandPalette } from "./command-palette"
 import { GuardedLink, NavigationGuardProvider } from "./navigation-guard"
 import { AddSectionControl } from "./add-section-control"
 import { titleTargetStyle, useTitleTarget } from "./title-flight"
+
+/** Sidebar moves slide the page vertically; anything else (a link inside a page) softly rises in. */
+const PAGE_MOTION = { "nav-down": "nav-down", "nav-up": "nav-up", default: "page-in" }
 
 const COLLAPSE_COOKIE = "sidebar-collapsed"
 // How long the peek stays open after the pointer leaves, so moving the
@@ -40,6 +44,19 @@ function SidebarNav({
   isTitleTarget?: boolean
 }) {
   const [attachTitle, titleHidden] = useTitleTarget(isTitleTarget)
+  const base = `/projects/${project.id}`
+  const navItems = [
+    { href: base, label: "Home", icon: HouseIcon },
+    ...project.sections.map((sectionId) => ({
+      href: `${base}/${sectionId}`,
+      label: sectionLabel(sectionId, project.type),
+      icon: SECTION_DEFS[sectionId].icon,
+    })),
+  ]
+  // A section stays lit on its nested pages too (a chapter, a character).
+  const activeIndex = navItems.findIndex((n, i) =>
+    i === 0 ? pathname === base : pathname === n.href || pathname.startsWith(`${n.href}/`)
+  )
 
   return (
     <>
@@ -84,27 +101,38 @@ function SidebarNav({
       ) : null}
 
       <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-2.5 pb-4">
-        {project.sections.map((sectionId) => {
-          const { icon: IconComponent } = SECTION_DEFS[sectionId]
-          const href = `/projects/${project.id}/${sectionId}`
-          const isActive = pathname === href
+        {navItems.map((navItem, index) => {
+          const IconComponent = navItem.icon
+          const isActive = index === activeIndex
+          // Moving down the sidebar slides the page up, and back.
+          const direction = activeIndex === -1 || index === activeIndex ? [] : index > activeIndex ? ["nav-down"] : ["nav-up"]
 
           return (
             <GuardedLink
-              key={sectionId}
-              href={href}
+              key={navItem.href}
+              href={navItem.href}
+              transitionTypes={direction}
+              aria-current={isActive ? "page" : undefined}
               className={cn(
-                "flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm transition-colors",
+                "relative isolate flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm transition-colors",
                 isActive
-                  ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+                  ? "font-medium text-sidebar-accent-foreground"
                   : "text-sidebar-foreground/75 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground"
               )}
             >
+              {isActive ? (
+                <motion.span
+                  // Only the pinned sidebar slides its pill; the hover-peek copy just shows it.
+                  layoutId={isTitleTarget ? "sidebar-active" : undefined}
+                  className="absolute inset-0 -z-10 rounded-md bg-sidebar-accent"
+                  transition={{ type: "spring", stiffness: 520, damping: 40 }}
+                />
+              ) : null}
               <IconComponent
                 className="size-4 shrink-0"
                 weight={isActive || project.type === "novel" ? "fill" : "regular"}
               />
-              {sectionLabel(sectionId, project.type)}
+              {navItem.label}
             </GuardedLink>
           )
         })}
@@ -261,7 +289,17 @@ export function ProjectShell({
           </div>
         ) : null}
 
-        <main className="min-w-0 flex-1">{children}</main>
+        <main className="min-w-0 flex-1">
+          {/* Keyed by path so each page enters and exits; the sidebar stays put. */}
+          <ViewTransition
+            key={pathname}
+            enter={PAGE_MOTION}
+            exit={PAGE_MOTION}
+            default="none"
+          >
+            <div>{children}</div>
+          </ViewTransition>
+        </main>
       </div>
     </div>
     </NavigationGuardProvider>

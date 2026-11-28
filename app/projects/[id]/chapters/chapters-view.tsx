@@ -37,7 +37,8 @@ export function ChaptersView({ defaultView }: { defaultView: "list" | "board" })
         <EmptyState
           icon={SECTION_DEFS.chapters.icon}
           title={`No ${label.toLowerCase()} yet`}
-          description={`Start your first ${singular.toLowerCase()} — you can always reorder or rename it later.`}
+          description={`Start your first ${singular.toLowerCase()}. You can always reorder or rename it later.`}
+          tip="Everything saves on this device as you type. Keep a backup from Settings, on the dashboard."
           action={
             <NewLinkButton href={`/projects/${id}/chapters/new`}>New {singular.toLowerCase()}</NewLinkButton>
           }

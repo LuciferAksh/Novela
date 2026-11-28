@@ -14,12 +14,12 @@ import type { DashboardHero } from "@/lib/store/projects"
 export function HeroCard({ hero }: { hero: DashboardHero }) {
   const router = useRouter()
   const TypeIcon = PROJECT_TYPE_ICON[hero.type]
-  const overviewHref = `/projects/${hero.id}/overview`
+  const homeHref = `/projects/${hero.id}`
   const continueHref = hero.chapter
     ? `/projects/${hero.id}/chapters/${hero.chapter.id}`
     : `/projects/${hero.id}/chapters`
 
-  // The card itself acts as a big "click to open overview" target, and it
+  // The card itself acts as a big "click to open the book" target, and it
   // also contains a real <Link>-backed "Continue writing" button. An <a>
   // can't contain another <a>, so the outer target is a non-anchor,
   // keyboard-accessible div that navigates via the router instead of a
@@ -33,11 +33,11 @@ export function HeroCard({ hero }: { hero: DashboardHero }) {
       <Card
         role="link"
         tabIndex={0}
-        onClick={() => router.push(overviewHref)}
+        onClick={() => router.push(homeHref)}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault()
-            router.push(overviewHref)
+            router.push(homeHref)
           }
         }}
         className="glass-card items-center gap-4 py-10 text-center transition-colors hover:border-foreground/20 sm:py-14 dark:hover:border-foreground/30 cursor-pointer relative"

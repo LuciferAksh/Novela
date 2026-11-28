@@ -6,14 +6,16 @@ type EmptyStateProps = React.ComponentProps<"div"> & {
   title: string
   description?: string
   action?: React.ReactNode
+  /** A short "why this helps" line under the action. */
+  tip?: React.ReactNode
 }
 
-function EmptyState({ icon: IconComponent, title, description, action, className, ...props }: EmptyStateProps) {
+function EmptyState({ icon: IconComponent, title, description, action, tip, className, ...props }: EmptyStateProps) {
   return (
     <div
       data-slot="empty-state"
       className={cn(
-        "flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border px-6 py-16 text-center",
+        "flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border px-6 py-16 text-center motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1 motion-safe:duration-300",
         className
       )}
       {...props}
@@ -28,6 +30,7 @@ function EmptyState({ icon: IconComponent, title, description, action, className
         <p className="max-w-sm text-sm text-muted-foreground">{description}</p>
       ) : null}
       {action ? <div className="mt-2">{action}</div> : null}
+      {tip ? <p className="mt-3 max-w-sm text-xs text-muted-foreground/80">{tip}</p> : null}
     </div>
   )
 }

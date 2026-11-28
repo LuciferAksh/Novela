@@ -34,7 +34,8 @@ export default function Page() {
         <EmptyState
           icon={SECTION_DEFS.world.icon}
           title="No world entries yet"
-          description="Add the locations, factions, and items that make up your setting — you can fill in the details any time."
+          description="Add the locations, factions and items that make up your setting. You can fill in the details any time."
+          tip="Type @ in a chapter to link an entry, then see every chapter it appears in."
           action={
             <NewLinkButton href={`/projects/${id}/world/new`}>New entry</NewLinkButton>
           }

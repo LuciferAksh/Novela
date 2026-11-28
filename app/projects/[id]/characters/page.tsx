@@ -32,7 +32,8 @@ export default function Page() {
         <EmptyState
           icon={SECTION_DEFS.characters.icon}
           title="No characters yet"
-          description="Add the people (or otherwise) who populate your story — you can fill in the details any time."
+          description="Add the people (or otherwise) who populate your story. You can fill in the details any time."
+          tip="Give someone a status, age or eye colour and Story Check will flag when a chapter contradicts it. Type @ in a chapter to link them."
           action={
             <NewLinkButton href={`/projects/${id}/characters/new`}>New character</NewLinkButton>
           }
