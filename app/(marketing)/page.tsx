@@ -13,7 +13,7 @@ import {
   UsersThreeIcon,
 } from "@phosphor-icons/react/dist/ssr"
 import { StoryCheckDemo } from "@/components/marketing/story-check-demo"
-import { HeroPen } from "@/components/marketing/hero-pen"
+import { PenShowcase } from "@/components/marketing/pen-showcase"
 import { InkUnderline, Reveal, Stagger, StaggerItem, Workflow } from "@/components/marketing/motion"
 import { ComparisonTable, FaqList, JsonLd, Section, StartButton, TemplateShowcase, type Faq } from "@/components/marketing/blocks"
 import { APP_NAME, DESCRIPTION, DONATE_URL, HEADLINE, REPO_URL } from "@/lib/brand"
@@ -132,7 +132,7 @@ export default function Home() {
         }}
       />
 
-      <section className="mx-auto grid max-w-6xl items-center gap-12 overflow-x-clip px-6 pt-16 pb-12 sm:pt-24 lg:grid-cols-[1fr_1.15fr] lg:pt-32">
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-16 pb-12 sm:pt-24 lg:grid-cols-[1fr_1.15fr]">
         <div className="flex flex-col items-start gap-6">
           <h1 className="font-heading text-4xl leading-[1.1] font-semibold tracking-tight text-foreground sm:text-5xl"><Headline /></h1>
           <p className="max-w-xl font-serif text-lg leading-relaxed text-muted-foreground">
@@ -148,10 +148,8 @@ export default function Home() {
           </div>
           <p className="text-sm text-muted-foreground">No account. Nothing to install. Your book stays on your device.</p>
         </div>
-        <div id="demo" className="relative scroll-mt-20">
+        <div id="demo" className="scroll-mt-20">
           <StoryCheckDemo />
-          {/* Rests above the card's title bar, nib toward the chapter. Large screens only. */}
-          <HeroPen className="absolute -top-[190px] -right-6 z-10 hidden h-[260px] w-[440px] lg:block" />
         </div>
       </section>
 
@@ -235,7 +233,8 @@ export default function Home() {
         </Reveal>
       </Section>
 
-      <Reveal className="mx-auto max-w-3xl px-6 py-16 text-center">
+      <PenShowcase className="mx-auto mt-8 max-w-3xl" />
+      <Reveal className="mx-auto max-w-3xl px-6 pt-8 pb-16 text-center">
         <h2 className="font-heading text-3xl font-semibold tracking-tight text-foreground">Start your book today</h2>
         <p className="mt-3 text-muted-foreground">Free, private, and ready in a second. No sign-up.</p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

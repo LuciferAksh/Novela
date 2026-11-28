@@ -11,9 +11,9 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
  * nib, with lacquer, resin and brass materials lit by three's procedural
  * room environment.
  *
- * It floats and makes small writing strokes, leans toward the cursor, rises
- * and rolls as the page scrolls, and can be dragged to spin. A click twirls it. With
- * reduced motion it holds still and only moves when dragged.
+ * It floats, turns slowly on its own axis, leans toward the cursor, and can
+ * be dragged to spin. A click twirls it. With reduced motion it holds still
+ * and only moves when dragged.
  */
 
 type Profile = [radius: number, y: number][]
@@ -116,8 +116,8 @@ function usePenParts() {
       },
       material: {
         lacquer: new THREE.MeshPhysicalMaterial({
-          color: "#8a4630",
-          roughness: 0.3,
+          color: "#5a241a",
+          roughness: 0.22,
           clearcoat: 1,
           clearcoatRoughness: 0.06,
         }),
@@ -195,9 +195,10 @@ function Environment() {
   return null
 }
 
-// Lying almost flat above the demo card, nib down-left toward the chapter
-// text, angled a little toward the viewer for depth.
-const REST = { tiltZ: -1.3, tiltX: 0.12, tiltY: 0.35, spin: -0.5 }
+// Lying almost level, nib to the left, angled a little toward the viewer for depth.
+const REST = { tiltZ: -1.45, tiltX: 0.1, tiltY: 0.28, spin: -0.5 }
+/** Idle turn on the pen's own axis, in radians per second. */
+const IDLE_TURN = 0.35
 
 function PenRig({ reduced }: { reduced: boolean }) {
   const float = useRef<THREE.Group>(null)
@@ -246,23 +247,20 @@ function PenRig({ reduced }: { reduced: boolean }) {
     const t = state.clock.elapsedTime
     const d = drag.current
     const auto = reduced ? 0 : 1
-    const scroll = auto * THREE.MathUtils.clamp(window.scrollY / 700, 0, 1)
 
     if (float.current) {
-      // A slow bob, plus tiny looping strokes, as if writing in the air.
-      float.current.position.x = auto * Math.sin(t * 2.1) * 0.035
-      float.current.position.y = auto * (Math.sin(t * 0.9) * 0.08 + Math.sin(t * 4.2) * 0.016) + scroll * 0.35
+      float.current.position.y = auto * Math.sin(t * 0.9) * 0.07
     }
 
     if (tilt.current) {
       const p = auto ? pointer.current : { x: 0, y: 0 }
       tilt.current.rotation.z = THREE.MathUtils.damp(tilt.current.rotation.z, REST.tiltZ - p.x * 0.08, 4, dt)
-      tilt.current.rotation.x = THREE.MathUtils.damp(tilt.current.rotation.x, REST.tiltX + p.y * 0.15 + scroll * 0.6 + d.offsetX, 4, dt)
+      tilt.current.rotation.x = THREE.MathUtils.damp(tilt.current.rotation.x, REST.tiltX + p.y * 0.12 + d.offsetX, 4, dt)
       tilt.current.rotation.y = THREE.MathUtils.damp(tilt.current.rotation.y, REST.tiltY + p.x * 0.25, 4, dt)
     }
 
     if (spin.current && !d.active) {
-      spin.current.rotation.y += d.velocity
+      spin.current.rotation.y += d.velocity + auto * IDLE_TURN * dt
       d.velocity *= Math.pow(0.04, dt) // coasts to a stop in about a second
       if (Math.abs(d.velocity) < 0.0005) d.velocity = 0
       if (!d.velocity) d.offsetX = THREE.MathUtils.damp(d.offsetX, 0, 3, dt)
@@ -319,7 +317,7 @@ export default function PenScene({ reduced, onReady }: { reduced: boolean; onRea
       <Canvas
         frameloop={visible ? "always" : "never"}
         dpr={[1, 2]}
-        camera={{ fov: 30, position: [0, 0, 6] }}
+        camera={{ fov: 30, position: [0, 0, 5.4] }}
         gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
         onCreated={() => requestAnimationFrame(onReady)}
       >
