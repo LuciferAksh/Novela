@@ -67,6 +67,7 @@ import { ManuscriptSettingsPanel } from "./manuscript-settings-panel"
 import { VersionHistoryPanel } from "./version-history-panel"
 import { CommentsPanel, type CommentDraft } from "./comments-panel"
 import { StoryCheckPanel } from "@/components/story-check/story-check-panel"
+import { markOnboarding } from "@/lib/store/home"
 import { revealPassage } from "@/components/editor/reveal-passage"
 
 const SAVE_DEBOUNCE_MS = 900
@@ -332,6 +333,11 @@ export function ManuscriptEditor({
   })
 
   useConfigureStyleCheck(editor, projectId, checkOpen)
+
+  // Ticks "Run Story Check" on the project home's first-run checklist.
+  useEffect(() => {
+    if (checkOpen) markOnboarding(projectId, { storyCheckOpened: true }).catch(() => {})
+  }, [checkOpen, projectId])
 
   // Ctrl/Cmd+F opens find & replace while this page is open.
   useEffect(() => {
